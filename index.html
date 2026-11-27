@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║   EDITA AQUÍ                                                         ║
+║                                                                      ║
+║   Todo lo que Amon necesita cambiar está en este bloque:             ║
+║   videos, categorías, WhatsApp, Discord, X y logo.                   ║
+║   No hace falta tocar nada más del archivo.                          ║
+║                                                                      ║
+║   Reglas rápidas:                                                    ║
+║   · Cada enlace va entre comillas "..." y termina con una coma ,     ║
+║   · Para agregar un video: copia una línea, pega tu enlace.          ║
+║   · Para quitar un video: borra su línea completa.                   ║
+║   · Título opcional: escribe  "enlace | Mi título"                   ║
+║     (si no pones título, no se muestra ninguno).                     ║
+║   · Sirven enlaces de YouTube, YouTube Shorts, TikTok e Instagram.   ║
+║     La página detecta sola de dónde es cada uno.                     ║
+║                                                                      ║
+║   Instrucciones completas en el archivo LEEME.md                     ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<script>
+window.AMON = {
+
+  /* ---------- CONTACTO ---------- */
+
+  // Tu número de WhatsApp con código de país, solo números.
+  // Sin +, sin espacios, sin guiones. México: 52 + 10 dígitos.
+  // Ejemplo: "525512345678"
+  // Mientras esté vacío "", el botón de WhatsApp no aparece.
+  whatsapp: "",
+
+  // Mensaje que se escribe solo al abrir WhatsApp.
+  mensajeWhatsApp: "Hola Amon, vi tu portafolio y quiero cotizar una edición.",
+
+  // Discord. Llena uno o los dos. Vacío "" = no aparece.
+  // Invitación a tu servidor, ejemplo: "https://discord.gg/abc123"
+  discordInvitacion: "",
+  // Tu nombre de usuario, ejemplo: "amon_oficial" (aparece botón "Copiar usuario")
+  discordUsuario: "",
+
+  // Tu perfil de X (Twitter).
+  x: "https://x.com/a_mon_oficial",
+
+  /* ---------- LOGO ---------- */
+
+  // Ruta de tu logo (la "o" de tu nombre en la portada).
+  // "img/logo.webp" es tu foto de perfil recortada en círculo y ligera.
+  // Si lo cambias, usa una imagen cuadrada con fondo transparente.
+  logo: "img/logo.webp",
+
+  /* ---------- VIDEOS LARGOS (se ven horizontales, 16:9) ---------- */
+  // Cada categoría es:  "Nombre de la categoría": [ enlaces ],
+  // Para crear una categoría nueva, copia un bloque completo y cámbiale el nombre.
+  // El orden aquí es el orden de las pestañas en la página.
+
+  videosLargos: {
+    "Gameplay": [
+      "https://youtu.be/-uOrMyaJ5-s",
+      "https://youtu.be/T2Yjxv7WwmQ",
+      "https://youtu.be/GIi-8oXADz4",
+      "https://youtu.be/nsOIzAo12ts",
+      "https://youtu.be/tNs-xMX3Tfk",
+    ],
+    "Directos IRL": [
+      "https://youtu.be/vwbknFX9spw",
+      "https://youtu.be/PPAtTP37x4M",
+      "https://youtu.be/NBdiqgRxK2g",
+    ],
+    "Roblox roleplay": [
+      "https://youtu.be/osDofsJxX4s",
+      "https://youtu.be/q64cXuIf260",
+      "https://youtu.be/y980d73ULPY",
+    ],
+  },
+
+  /* ---------- SHORTS Y CLIPS (se ven verticales, 9:16) ---------- */
+
+  shorts: {
+    "Edición sencilla": [
+      "https://www.youtube.com/shorts/GM8Jk1dvw-U",
+      "https://www.youtube.com/shorts/0-uzEiKdlt8",
+      "https://vt.tiktok.com/ZSsRwXapm/",
+    ],
+    "Edición estándar": [
+      "https://vt.tiktok.com/ZSsRKnEDe/",
+      "https://vt.tiktok.com/ZSsRKF54H/",
+      "https://vt.tiktok.com/ZSsRKsbH5/",
+      "https://vt.tiktok.com/ZSsRKfqeF/",
+    ],
+    "Edición completa": [
+      "https://vt.tiktok.com/ZSsRK3nfu/",
+      "https://vt.tiktok.com/ZSsREM6Uv/",
+      "https://vt.tiktok.com/ZSsREe8a4/",
+      "https://vt.tiktok.com/ZSsREhLnd/",
+    ],
+  },
+
+};
+</script>
+<!-- ═══════════════════ FIN DE "EDITA AQUÍ" ═══════════════════ -->
+
+<title>Amon · Editor de video</title>
+<meta name="description" content="Amon edita videos largos y shorts para creadores de gaming, directos IRL y roleplay de Roblox. Mira ejemplos por estilo y cotiza tu video.">
+<meta property="og:title" content="Amon · Editor de video">
+<meta property="og:description" content="Videos largos y shorts para creadores de gaming, directos IRL y Roblox.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#070d1f">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#videos-largos">Saltar a los trabajos</a>
+
+<!-- Fondo: noche estrellada fija detrás de toda la página -->
+<div class="sky" aria-hidden="true"></div>
+<div class="stars" aria-hidden="true">
+  <div class="sky-stars"></div>
+  <div class="sky-stars sky-stars--sides"></div>
+</div>
+
+<header class="top wrap">
+  <nav class="top-nav" aria-label="Secciones">
+    <a class="only-sm" href="#videos-largos">Trabajos</a>
+    <a class="hide-sm" href="#videos-largos">Videos largos</a>
+    <a class="hide-sm" href="#shorts">Shorts</a>
+    <a class="hide-sm" href="#sobre-mi">Sobre mí</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <a class="btn btn--red top-cta js-quote" href="#contacto">Cotizar</a>
+</header>
+
+<main>
+  <!-- PORTADA: cielo azul del logo con arcoíris que se funde en la noche -->
+  <div class="hero-band">
+  <div class="sky-day" aria-hidden="true"></div>
+  <svg class="rainbow" viewBox="0 0 1600 600" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="pintura" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.03" numOctaves="2" seed="7"/>
+        <feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur stdDeviation="3"/>
+      </filter>
+      <linearGradient id="desvanecer" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.38" stop-color="#fff"/>
+        <stop offset="0.9" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="mascara-arcoiris"><rect width="1600" height="600" fill="url(#desvanecer)"/></mask>
+    </defs>
+    <g mask="url(#mascara-arcoiris)" filter="url(#pintura)" fill="none" stroke-width="36">
+      <g>
+        <circle cx="190" cy="880" r="640" stroke="#fd67a0"/>
+        <circle cx="190" cy="880" r="606" stroke="#fd8841"/>
+        <circle cx="190" cy="880" r="572" stroke="#fbba34"/>
+        <circle cx="190" cy="880" r="538" stroke="#7fcc62"/>
+        <circle cx="190" cy="880" r="504" stroke="#74bdf0"/>
+      </g>
+      <g>
+        <circle cx="1460" cy="860" r="560" stroke="#fd67a0"/>
+        <circle cx="1460" cy="860" r="526" stroke="#fd8841"/>
+        <circle cx="1460" cy="860" r="492" stroke="#fbba34"/>
+        <circle cx="1460" cy="860" r="458" stroke="#7fcc62"/>
+        <circle cx="1460" cy="860" r="424" stroke="#74bdf0"/>
+      </g>
+    </g>
+  </svg>
+  <section class="hero wrap" id="inicio" aria-labelledby="titulo">
+    <h1 id="titulo" class="hero-title">
+      <span class="hero-name" aria-hidden="true">Am<img class="hero-o js-logo" src="img/logo.webp" width="512" height="512" alt="">n</span>
+      <span class="sr-only">Amon,</span>
+      <span class="hero-role">editor de video</span>
+    </h1>
+    <div class="hero-foot">
+      <p class="hero-lede">Edito videos largos y shorts para creadores de gaming, directos IRL y Roblox.</p>
+      <div class="hero-actions">
+        <a class="btn btn--red js-quote" href="#contacto">Cotizar un video</a>
+        <a class="btn btn--light" href="#videos-largos">Ver trabajos</a>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <!-- VIDEOS LARGOS -->
+  <section class="work wrap" id="videos-largos" aria-labelledby="t-largos" data-reel="videosLargos" data-format="wide">
+    <div class="work-head reveal">
+      <h2 id="t-largos">Videos largos</h2>
+      <p>Videos completos para YouTube. Elige un estilo y desliza para comparar.</p>
+    </div>
+    <div class="reel" data-reel-root>
+      <noscript><p class="reel-empty">Activa JavaScript para ver los videos, o visita <a href="https://x.com/a_mon_oficial">x.com/a_mon_oficial</a>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- SHORTS Y CLIPS -->
+  <section class="work wrap" id="shorts" aria-labelledby="t-shorts" data-reel="shorts" data-format="tall">
+    <div class="work-head reveal">
+      <h2 id="t-shorts">Shorts y clips</h2>
+      <p>Clips verticales para TikTok y YouTube Shorts, en tres niveles de edición.</p>
+    </div>
+    <div class="reel" data-reel-root>
+      <noscript><p class="reel-empty">Activa JavaScript para ver los clips, o visita <a href="https://x.com/a_mon_oficial">x.com/a_mon_oficial</a>.</p></noscript>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="about wrap" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="about-side reveal">
+      <h2 id="t-sobre">Sobre mí</h2>
+      <ul class="facts" role="list">
+        <li>22 años</li>
+        <li>4 años editando</li>
+        <li>Videos largos y shorts</li>
+      </ul>
+    </div>
+    <div class="bio reveal">
+      <p class="bio-hello">Hola, me llamo Adrian 👋</p>
+      <p>Tengo 22 años y llevo 4 años dedicándome a la edición de vídeo.</p>
+      <div class="bio-more" id="bio-mas">
+        <p>Todo comenzó editando mis propios vídeos, hasta que decidí mostrar mi trabajo y dar a conocer lo que hacía. Poco a poco llegaron mis primeros clientes, y lo que empezó como un hobby se convirtió en algo a lo que hoy me dedico con pasión.</p>
+        <p>Desde entonces, no he dejado de aprender, mejorar y trabajar en nuevos proyectos, buscando siempre llevar cada vídeo a otro nivel.</p>
+      </div>
+      <button class="btn btn--ghost bio-toggle" type="button" aria-expanded="false" aria-controls="bio-mas" hidden>Mostrar más</button>
+      <p class="bio-goal">Mi objetivo es transformar ideas y grabaciones en vídeos que capten la atención, transmitan y conecten con la audiencia.</p>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact wrap" id="contacto" aria-labelledby="t-contacto">
+    <div class="contact-head reveal">
+      <h2 id="t-contacto">Contacto</h2>
+      <p>Cuéntame qué tipo de video necesitas y para cuándo. Si un botón no abre en tu navegador, copia el dato que aparece junto a él.</p>
+    </div>
+    <ul class="contact-list" role="list">
+      <li class="contact-row reveal" data-contact="whatsapp" hidden>
+        <span class="contact-label">WhatsApp</span>
+        <span class="contact-value js-wa-text"></span>
+        <a class="btn btn--red js-wa-link" href="#" rel="noopener" target="_blank">Escribir por WhatsApp</a>
+      </li>
+      <li class="contact-row reveal" data-contact="discord" hidden>
+        <span class="contact-label">Discord</span>
+        <span class="contact-value js-dc-text"></span>
+        <span class="contact-actions">
+          <button class="btn btn--light js-dc-copy" type="button" hidden>Copiar usuario</button>
+          <a class="btn btn--light js-dc-link" href="#" rel="noopener" target="_blank" hidden>Unirme al servidor</a>
+        </span>
+      </li>
+      <li class="contact-row reveal" data-contact="x">
+        <span class="contact-label">X</span>
+        <span class="contact-value js-x-text">x.com/a_mon_oficial</span>
+        <a class="btn btn--light js-x-link" href="https://x.com/a_mon_oficial" rel="noopener" target="_blank">Escribir en X</a>
+      </li>
+    </ul>
+    <p class="copy-status" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<!-- PIE DE PÁGINA -->
+<footer class="foot">
+  <div class="foot-inner wrap">
+    <div class="foot-call">
+      <p class="foot-title">¿Editamos tu próximo video?</p>
+      <a class="btn btn--white js-quote" href="#contacto">Cotizar un video</a>
+    </div>
+    <ul class="foot-links" role="list">
+      <li><a href="#videos-largos">Videos largos</a></li>
+      <li><a href="#shorts">Shorts y clips</a></li>
+      <li><a class="js-x-link" href="https://x.com/a_mon_oficial" rel="noopener" target="_blank">X @a_mon_oficial</a></li>
+    </ul>
+  </div>
+  <p class="foot-legal wrap"><span>© <span class="js-year">2026</span> Amon</span><a href="#inicio">Volver arriba</a></p>
+  <p class="foot-mark" aria-hidden="true">Amon</p>
+</footer>
+
+<!-- Ventana del reproductor de YouTube -->
+<dialog class="player" aria-labelledby="player-title">
+  <div class="player-bar">
+    <p id="player-title" class="player-title">Video</p>
+    <a class="btn btn--light player-open" href="#" target="_blank" rel="noopener">Abrir en YouTube</a>
+    <button class="player-close" type="button" aria-label="Cerrar video">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="player-frame"></div>
+</dialog>
+</body>
+</html>
