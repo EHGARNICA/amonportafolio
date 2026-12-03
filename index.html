@@ -10,7 +10,7 @@
 ║   EDITA AQUÍ                                                         ║
 ║                                                                      ║
 ║   Todo lo que Amon necesita cambiar está en este bloque:             ║
-║   videos, categorías, WhatsApp, Discord, X y logo.                   ║
+║   videos, categorías, precios, WhatsApp, Discord, X y logo.          ║
 ║   No hace falta tocar nada más del archivo.                          ║
 ║                                                                      ║
 ║   Reglas rápidas:                                                    ║
@@ -32,10 +32,12 @@ window.AMON = {
   /* ---------- CONTACTO ---------- */
 
   // Tu número de WhatsApp con código de país, solo números.
-  // Sin +, sin espacios, sin guiones. México: 52 + 10 dígitos.
-  // Ejemplo: "525512345678"
+  // Sin +, sin espacios, sin guiones. Ecuador: 593 + tu número sin el 0.
   // Mientras esté vacío "", el botón de WhatsApp no aparece.
-  whatsapp: "",
+  whatsapp: "593968662632",
+
+  // Cómo se ve tu número escrito en la sección Contacto.
+  whatsappTexto: "+593 96 866 2632",
 
   // Mensaje que se escribe solo al abrir WhatsApp.
   mensajeWhatsApp: "Hola Amon, vi tu portafolio y quiero cotizar una edición.",
@@ -43,8 +45,8 @@ window.AMON = {
   // Discord. Llena uno o los dos. Vacío "" = no aparece.
   // Invitación a tu servidor, ejemplo: "https://discord.gg/abc123"
   discordInvitacion: "",
-  // Tu nombre de usuario, ejemplo: "amon_oficial" (aparece botón "Copiar usuario")
-  discordUsuario: "",
+  // Tu nombre de usuario (aparece con el botón "Copiar usuario")
+  discordUsuario: "amon_editor_",
 
   // Tu perfil de X (Twitter).
   x: "https://x.com/a_mon_oficial",
@@ -55,6 +57,39 @@ window.AMON = {
   // "img/logo.webp" es tu foto de perfil recortada en círculo y ligera.
   // Si lo cambias, usa una imagen cuadrada con fondo transparente.
   logo: "img/logo.webp",
+
+  /* ---------- PRECIOS ---------- */
+  // Solo cambia los números. El nombre de cada precio debe ser
+  // EXACTAMENTE igual al de su categoría de videos (más abajo).
+  // Si una categoría no tiene precio aquí, simplemente no muestra precio.
+
+  moneda: "€",
+
+  // Videos largos: se muestran como "Desde 20 € (puede variar)".
+  preciosVideosLargos: {
+    "Gameplay": 20,
+    "Directos IRL": 25,
+    "Roblox roleplay": 30,
+  },
+
+  // Nota que aparece debajo del título "Videos largos".
+  notaPreciosVideosLargos: "Son precios base. Pueden variar según el tiempo de material bruto y la duración final del video.",
+
+  // Shorts y clips: precio fijo según la duración del clip.
+  // Cada línea es { precio: número, duracion: "texto" },
+  preciosShorts: {
+    "Edición sencilla": [
+      { precio: 3, duracion: "hasta 30 segundos" },
+      { precio: 6, duracion: "hasta 1 minuto" },
+    ],
+    "Edición estándar": [
+      { precio: 5, duracion: "hasta 30 segundos" },
+      { precio: 10, duracion: "hasta 1 minuto" },
+    ],
+    "Edición completa": [
+      { precio: 15, duracion: "hasta 1 minuto" },
+    ],
+  },
 
   /* ---------- VIDEOS LARGOS (se ven horizontales, 16:9) ---------- */
   // Cada categoría es:  "Nombre de la categoría": [ enlaces ],
@@ -196,7 +231,10 @@ window.AMON = {
   <section class="work wrap" id="videos-largos" aria-labelledby="t-largos" data-reel="videosLargos" data-format="wide">
     <div class="work-head reveal">
       <h2 id="t-largos">Videos largos</h2>
-      <p>Videos completos para YouTube. Elige un estilo y desliza para comparar.</p>
+      <div class="work-intro">
+        <p>Videos completos para YouTube. Elige un estilo y desliza para comparar.</p>
+        <p class="price-note js-price-note" hidden></p>
+      </div>
     </div>
     <div class="reel" data-reel-root>
       <noscript><p class="reel-empty">Activa JavaScript para ver los videos, o visita <a href="https://x.com/a_mon_oficial">x.com/a_mon_oficial</a>.</p></noscript>

@@ -74,7 +74,7 @@ Cada categoría es un bloque así:
 ```
 
 - **Crear:** copia un bloque completo, pégalo debajo y cámbiale el nombre. Aparecerá como una pestaña nueva.
-- **Renombrar:** cambia el texto entre comillas antes de los dos puntos.
+- **Renombrar:** cambia el texto entre comillas antes de los dos puntos. Si esa categoría tiene precio, cambia también su nombre en los precios (sección b).
 - **Quitar:** borra el bloque completo, desde el nombre hasta `],`.
 - Una categoría sin videos no se muestra.
 - `videosLargos` se ve horizontal (16:9) y `shorts` se ve vertical (9:16).
@@ -91,29 +91,80 @@ Truco: abre la página en Chrome, presiona `F12`, ve a la pestaña **Console** y
 
 ---
 
-## b) Poner tu WhatsApp y tu Discord
+## b) Cambiar los precios
 
-En el mismo bloque **EDITA AQUÍ**:
+Los precios también están en el bloque **EDITA AQUÍ**, en la parte que dice `PRECIOS`. Solo cambia los números; la página les pone el símbolo `€` y el formato.
+
+### Videos largos
 
 ```js
-  whatsapp: "525512345678",
+  preciosVideosLargos: {
+    "Gameplay": 20,
+    "Directos IRL": 25,
+    "Roblox roleplay": 30,
+  },
 ```
 
-- Escribe tu número **con código de país**, solo números: sin `+`, sin espacios y sin guiones. México es `52` seguido de tus 10 dígitos.
-- Mientras esté vacío (`""`), el botón de WhatsApp no aparece y los botones "Cotizar" llevan a la sección de Contacto.
-- Cuando lo pongas, todos los botones "Cotizar" abren WhatsApp con un mensaje ya escrito. Los del carrusel incluyen el estilo que estaba viendo el cliente, por ejemplo: *"…quiero cotizar un video largo (Gameplay)."*
+- En la página se ven como **Desde 20 €** con *(puede variar)* al lado, y como "desde 20 €" dentro de cada pestaña.
+- La nota que aparece debajo del título "Videos largos" se cambia en `notaPreciosVideosLargos`. Si la dejas vacía (`""`), la nota desaparece.
+
+### Shorts y clips
+
+```js
+  preciosShorts: {
+    "Edición sencilla": [
+      { precio: 3, duracion: "hasta 30 segundos" },
+      { precio: 6, duracion: "hasta 1 minuto" },
+    ],
+    "Edición completa": [
+      { precio: 15, duracion: "hasta 1 minuto" },
+    ],
+  },
+```
+
+- Cada línea `{ precio: …, duracion: "…" },` es un precio con su duración. Puedes tener una o dos por nivel (más también funciona, pero dos se leen mejor en celular).
+- Los shorts son precio fijo: no llevan "(puede variar)".
+
+### Reglas importantes
+
+1. **El nombre debe ser idéntico** al de la categoría de videos, con las mismas mayúsculas y tildes: `"Edición sencilla"` no es lo mismo que `"Edicion sencilla"`. Si no coincide, esa categoría simplemente se muestra sin precio.
+2. Si renombras una categoría de videos, cambia también su nombre en los precios.
+3. Para precios con decimales usa comillas: `"7,50"`. Los números enteros van sin comillas.
+4. Para cambiar de moneda, cambia `moneda: "€"` (por ejemplo, `"USD"`). Se escribe después del número: `20 USD`.
+5. Para no mostrar precio en una categoría, borra su línea en los precios.
+
+---
+
+## c) Tu WhatsApp, tu Discord y tu X
+
+Ya están puestos en el bloque **EDITA AQUÍ**:
+
+```js
+  whatsapp: "593968662632",
+  whatsappTexto: "+593 96 866 2632",
+```
+
+- `whatsapp` es el número que usa el botón: **con código de país**, solo números, sin `+`, sin espacios y sin guiones. Ecuador es `593` seguido del número sin el `0` inicial.
+- `whatsappTexto` es cómo se ve el número escrito en Contacto. Puedes ponerle espacios para que se lea mejor. Si lo dejas vacío, se muestra el número tal cual con `+` adelante.
+- Si algún día cambias de número, **cambia los dos**.
+- Si dejas `whatsapp` vacío (`""`), el botón de WhatsApp no aparece y los botones "Cotizar" llevan a la sección de Contacto.
+- Todos los botones "Cotizar" abren WhatsApp con un mensaje ya escrito. Los del carrusel incluyen el estilo que estaba viendo el cliente, por ejemplo: *"…quiero cotizar un video largo (Gameplay)."*
 - Puedes cambiar el mensaje general en `mensajeWhatsApp`.
 
 ```js
-  discordInvitacion: "https://discord.gg/tu-codigo",
-  discordUsuario: "tu_usuario",
+  discordInvitacion: "",
+  discordUsuario: "amon_editor_",
 ```
 
-- Con `discordInvitacion` aparece el botón **Unirme al servidor**.
-- Con `discordUsuario` aparece el botón **Copiar usuario**.
-- Puedes llenar uno, los dos o ninguno.
+- `discordUsuario` muestra tu usuario en texto y el botón **Copiar usuario**.
+- Si algún día tienes servidor, pon su enlace en `discordInvitacion` (por ejemplo `"https://discord.gg/tu-codigo"`) y aparecerá también el botón **Unirme al servidor**.
+- Si dejas los dos vacíos, Discord no aparece.
 
-`x:` ya tiene tu perfil `https://x.com/a_mon_oficial`.
+```js
+  x: "https://x.com/a_mon_oficial",
+```
+
+- Tu perfil de X. El texto que se ve (`x.com/a_mon_oficial`) sale solo del enlace.
 
 En Contacto, junto a cada botón se ve el dato en texto (número, usuario, perfil), porque algunos navegadores dentro de apps no abren esos enlaces y el cliente puede copiarlo.
 
@@ -128,7 +179,7 @@ Tu foto de perfil ya está puesta: se recortó en círculo con fondo transparent
 
 ---
 
-## c) Publicarla gratis
+## d) Publicarla gratis
 
 Elige **una** de estas dos opciones. Las dos son gratis, permiten uso comercial y te dan HTTPS. (Vercel en su plan gratuito no sirve, porque solo permite uso no comercial.)
 
@@ -162,13 +213,13 @@ Si guardas la carpeta en un repositorio de GitHub (gratis), puedes conectarlo a 
 
 ---
 
-## d) Conectar tu propio dominio (por ejemplo `amon.com` o `amonedita.com`)
+## e) Conectar tu propio dominio (por ejemplo `amon.com` o `amonedita.com`)
 
 ### Comprarlo
 
 - **Cómpralo a tu nombre**, con tu correo y tu cuenta. Así el dominio es tuyo aunque cambies de hosting o de persona que te ayuda.
-- Lugares confiables: **Cloudflare Registrar** (cobra precio de costo, sin margen), Porkbun o Namecheap. En México, para `.mx`, cualquier registrador acreditado por NIC México.
-- **El precio varía según la terminación**: `.com` suele ser de los más económicos, mientras que `.mx`, `.tv` o `.studio` pueden costar bastante más.
+- Lugares confiables: **Cloudflare Registrar** (cobra precio de costo, sin margen), Porkbun o Namecheap. Si quieres la terminación de un país (por ejemplo `.ec` o `.es`), búscala en un registrador acreditado para ese país.
+- **El precio varía según la terminación**: `.com` suele ser de los más económicos, mientras que `.ec`, `.tv` o `.studio` pueden costar bastante más.
 - **Revisa el precio de renovación**, no solo el del primer año: muchos dominios se anuncian baratos el primer año y renuevan más caros.
 - Activa la **renovación automática** y la **verificación en dos pasos** en tu cuenta. Si el dominio vence, otra persona puede comprarlo.
 - La protección de privacidad de WHOIS suele venir gratis: déjala activada.

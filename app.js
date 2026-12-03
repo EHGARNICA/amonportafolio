@@ -143,7 +143,7 @@
   if (waNumber) {
     var waRow = document.querySelector('[data-contact="whatsapp"]');
     waRow.hidden = false;
-    waRow.querySelector(".js-wa-text").textContent = "+" + waNumber;
+    waRow.querySelector(".js-wa-text").textContent = String(CFG.whatsappTexto || "").trim() || "+" + waNumber;
     waRow.querySelector(".js-wa-link").href = waLink(baseMsg);
   }
 
@@ -273,6 +273,45 @@
   }
 
   /* ---------------------------------------------------------------
+     Precios
+     --------------------------------------------------------------- */
+
+  var moneda = String(CFG.moneda || "€").trim();
+
+  function money(v) {
+    return String(v).trim() + "\u00a0" + moneda;
+  }
+
+  // Devuelve [{ precio, duracion }] para una categoría, o [] si no tiene precio.
+  function pricesFor(table, name) {
+    var raw = (table || {})[name];
+    if (raw === undefined || raw === null || raw === "") return [];
+    var list = Array.isArray(raw) ? raw : [raw];
+    return list.map(function (p) {
+      return (p && typeof p === "object") ? { precio: p.precio, duracion: String(p.duracion || "").trim() } : { precio: p, duracion: "" };
+    }).filter(function (p) { return p.precio !== undefined && p.precio !== null && String(p.precio).trim() !== ""; });
+  }
+
+  function lowest(list) {
+    var nums = list.map(function (p) { return parseFloat(String(p.precio).replace(",", ".")); });
+    var min = 0;
+    nums.forEach(function (n, i) { if (!isNaN(n) && (isNaN(nums[min]) || n < nums[min])) min = i; });
+    return list[min].precio;
+  }
+
+  // Texto corto junto al nombre de la pestaña: "desde 20 €" o "15 €"
+  function tabPrice(list, variable) {
+    if (!list.length) return "";
+    return (variable || list.length > 1 ? "desde " : "") + money(lowest(list));
+  }
+
+  var priceNote = document.querySelector(".js-price-note");
+  if (priceNote && String(CFG.notaPreciosVideosLargos || "").trim()) {
+    priceNote.textContent = String(CFG.notaPreciosVideosLargos).trim();
+    priceNote.hidden = false;
+  }
+
+  /* ---------------------------------------------------------------
      Carruseles filtrables por categoría
      --------------------------------------------------------------- */
 
@@ -282,11 +321,14 @@
     var root = section.querySelector("[data-reel-root]");
     var data = CFG[key] || {};
     var sectionName = section.querySelector("h2").textContent;
+    // Videos largos: precio base que puede variar. Shorts: precio fijo.
+    var variable = !tall;
+    var priceTable = tall ? CFG.preciosShorts : CFG.preciosVideosLargos;
 
     var cats = Object.keys(data).map(function (name) {
       var list = Array.isArray(data[name]) ? data[name] : [];
       var items = list.map(parseEntry).filter(Boolean);
-      return { name: name, items: items };
+      return { name: name, items: items, prices: pricesFor(priceTable, name) };
     }).filter(function (c) { return c.items.length; });
 
     root.textContent = "";
@@ -304,6 +346,8 @@
     var track = el("ul", { class: "reel-track", role: "list", tabindex: "0" });
     var count = el("p", { class: "reel-count", "aria-live": "polite" });
     var quote = el("a", { class: "btn btn--light reel-quote" });
+    var price = el("div", { class: "reel-price" + (tall ? " reel-price--tall" : "") });
+    panel.appendChild(price);
     panel.appendChild(track);
 
     var tabs = cats.map(function (c, i) {
@@ -315,7 +359,9 @@
         "aria-controls": base + "-panel",
         "aria-selected": "false",
         tabindex: "-1"
-      }, [document.createTextNode(c.name), el("span", { class: "reel-tab-count", "aria-hidden": "true", text: String(c.items.length) })]);
+      }, [document.createTextNode(c.name)]);
+      var hint = tabPrice(c.prices, variable);
+      if (hint) t.appendChild(el("span", { class: "reel-tab-price", text: hint }));
       t.addEventListener("click", function () { select(i, false); });
       tablist.appendChild(t);
       return t;
@@ -367,6 +413,20 @@
       // Reinicia el desplazamiento horizontal al inicio, sin animación
       track.scrollTo({ left: 0, behavior: "instant" });
       requestAnimationFrame(function () { track.scrollTo({ left: 0, behavior: "instant" }); updateArrows(); });
+
+      price.textContent = "";
+      price.hidden = !c.prices.length;
+      c.prices.forEach(function (p) {
+        var item = el("p", { class: "price-item" }, [
+          el("span", { class: "price-amount", text: (variable ? "Desde " : "") + money(p.precio) })
+        ]);
+        var detail = variable ? "(puede variar)" : p.duracion;
+        if (detail) {
+          item.appendChild(document.createTextNode(" "));
+          item.appendChild(el("span", { class: "price-detail", text: detail }));
+        }
+        price.appendChild(item);
+      });
 
       var n = c.items.length;
       count.textContent = n + (n === 1 ? " video" : " videos") + " de " + c.name;

@@ -16,7 +16,7 @@
   --red: #df2615;
   --red-press: #bf1f10;
   --gold: #f5b82e;
-  --sky: #1b68c9;
+  --sky: #5a3fc8;          /* violeta del cielo */
   --visor: #8ec5eb;
   --rb-pink: #f4498a;
   --rb-orange: #f46b45;
@@ -129,11 +129,11 @@ button { font: inherit; color: inherit; }
   background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 100%);
 }
 
-/* Capa 2: el cielo de la portada. Empieza con el azul del logo,
-   pasa por el horizonte con arcoíris y un brillo de atardecer, y se
-   oscurece hasta fundirse con la noche. Es parte de la página (no
+/* Capa 2: el cielo de la portada. Crepúsculo violeta (opción 3 elegida
+   por Amon): pasa por el horizonte con arcoíris y un brillo de atardecer,
+   y se oscurece hasta fundirse con la noche. Es parte de la página (no
    depende de JavaScript ni de animaciones). --dusk es lo que dura el
-   paso de azul a noche por debajo de la portada.
+   paso del violeta a la noche por debajo de la portada.
    taste-skill-ignore: el brief pide este degradado atmosférico. */
 .sky-day {
   --dusk: clamp(760px, 110svh, 1200px);
@@ -146,16 +146,16 @@ button { font: inherit; color: inherit; }
   pointer-events: none;
   background:
     radial-gradient(ellipse 80% 300px at 50% calc(100% - var(--dusk) + 20px),
-      rgb(253 103 160 / .36), rgb(253 136 65 / .12) 55%, transparent 100%),
+      rgb(253 103 160 / .40), rgb(253 136 65 / .12) 55%, transparent 100%),
     linear-gradient(180deg,
-      #1466d8 0,
-      #1877ec calc((100% - var(--dusk)) * .45),
-      #338ded calc(100% - var(--dusk) - 60px),
-      #3a7fe0 calc(100% - var(--dusk) * .94),
-      #2e5ec4 calc(100% - var(--dusk) * .84),
-      #24409a calc(100% - var(--dusk) * .70),
-      #172867 calc(100% - var(--dusk) * .52),
-      #0e173f calc(100% - var(--dusk) * .32),
+      #3b2a9e 0,
+      #5a3fc8 calc((100% - var(--dusk)) * .45),
+      #7c67d6 calc((100% - var(--dusk)) * .94),
+      #6d5ac9 calc(100% - var(--dusk) * .94),
+      #4f3ea6 calc(100% - var(--dusk) * .82),
+      #33287a calc(100% - var(--dusk) * .66),
+      #1e1a52 calc(100% - var(--dusk) * .48),
+      #110f33 calc(100% - var(--dusk) * .30),
       #070d1f calc(100% - var(--dusk) * .12),
       rgb(7 13 31 / 0) 100%);
 }
@@ -386,11 +386,15 @@ button { font: inherit; color: inherit; }
   margin-bottom: 40px;
 }
 .work-head h2 { font-size: var(--t-h2); }
-.work-head p { max-width: 38ch; justify-self: end; color: var(--ink); font-size: 20px; line-height: 1.45; }
+.work-head > p,
+.work-intro { max-width: 38ch; justify-self: end; }
+.work-head p { color: var(--ink); font-size: 20px; line-height: 1.45; }
+.work-head .price-note { margin-top: 12px; color: var(--ink-soft); font-size: 16px; line-height: 1.5; }
 
 @media (max-width: 860px) {
   .work-head { grid-template-columns: 1fr; margin-bottom: 28px; }
-  .work-head p { justify-self: start; }
+  .work-head > p,
+  .work-intro { justify-self: start; }
 }
 
 .reel-bar {
@@ -418,7 +422,31 @@ button { font: inherit; color: inherit; }
 .reel-tab:hover { background: rgb(255 255 255 / .17); }
 .reel-tab:active { transform: scale(.97); }
 .reel-tab[aria-selected="true"] { background: var(--ink); color: var(--ink-dark); }
-.reel-tab-count { margin-left: 6px; font-weight: 500; opacity: .62; }
+.reel-tab-price { margin-left: 8px; font-weight: 500; opacity: .72; white-space: nowrap; }
+
+/* Precio de la categoría elegida, justo debajo de las pestañas */
+.reel-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px clamp(28px, 4vw, 56px);
+  margin-bottom: 20px;
+}
+.price-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+}
+.price-amount {
+  color: var(--ink);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.price-detail { color: var(--ink-soft); font-size: 15px; white-space: nowrap; }
 
 .reel-arrows { display: flex; gap: 10px; flex: none; }
 
@@ -450,6 +478,9 @@ button { font: inherit; color: inherit; }
   }
   .reel-tabs { gap: 8px; }
   .reel-tab { padding: 10px 18px; }
+  /* en celular, cada precio de shorts lleva su duración debajo, en dos columnas */
+  .reel-price--tall { gap: 8px 36px; }
+  .reel-price--tall .price-item { flex-direction: column; align-items: flex-start; }
 }
 
 .reel-track {
