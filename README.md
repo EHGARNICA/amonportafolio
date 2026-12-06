@@ -194,6 +194,7 @@ amonportafolio/
 ├── app.js                  # Carruseles, detección de enlaces, reproductor e interacciones
 ├── _headers                # Encabezados de seguridad (Cloudflare Pages / Netlify)
 ├── LEEME.md                # Manual de uso para el cliente (lenguaje no técnico)
+├── COMO-EDITAR.md          # Guía corta para el cliente: editar desde GitHub en el navegador
 ├── README.md               # Documentación del proyecto
 ├── img/
 │   ├── logo.webp           # Logo circular usado en la página (33 KB)
@@ -258,7 +259,7 @@ window.AMON = {
 | Nueva categoría | Copiar un bloque `"Nombre": [ … ],`; aparece como pestaña nueva |
 | Comprobar un enlace | En la consola del navegador: `AMON_detectar("enlace")` |
 
-El manual paso a paso para el cliente está en **[LEEME.md](LEEME.md)**.
+El manual paso a paso para el cliente está en **[LEEME.md](LEEME.md)**, y la guía corta para editar desde GitHub, en **[COMO-EDITAR.md](COMO-EDITAR.md)**.
 
 ## Desarrollo local
 

@@ -2,6 +2,8 @@
 
 Hola, Amon. Esta guía explica cómo cambiar tu página sin saber programar, cómo publicarla gratis y cómo ponerle tu propio dominio. El código es tuyo: puedes copiarlo, moverlo de sitio y editarlo cuando quieras, sin pedirle permiso a nadie.
 
+> **Tu página ya está publicada** en https://amonportafolio.pages.dev y conectada a GitHub: cada cambio que guardes ahí se publica solo. Para el día a día, sigue la guía corta **[COMO-EDITAR.md](COMO-EDITAR.md)**, que explica cómo editar desde el navegador. Esta guía es la versión completa.
+
 ## Qué hay en la carpeta
 
 | Archivo | Para qué sirve | ¿Lo editas? |
